@@ -1,0 +1,257 @@
+/* CEOroom — «Накопитель», вид 3b (app/nakopitel.js). Эталон — макет (закрытая папка)/redesign-apple/nakopitel/03b-kanban/mockup.html,
+   панель Фокусника — ../fokus-final/mockup.html. Токены — таблица docs/design-rules.md раздел 7 (свои --nk-*). Тема — <html data-theme>.
+   Отступления от design-rules.md по решению Владимира: доска листается вбок (31.10); карточка 80 px с заголовком до 2 строк вместо
+   строки 56 px и заголовок экрана 20 px на ноутбуке — «плотнее, как в Todoist» (01.11).
+   Вид 03c «лёгкий» (01.11) — рисунок (закрытая папка)/redesign-apple/nakopitel/03c-light/index.html: без фона колонок,
+   кружок состояния, одна строка «исполнитель — срок», Фокусник строками, легенда 8 значков внизу. */
+:root,:root[data-theme="dark"]{
+  --nk-bg:#0E1012; --nk-card:#181B1E; --nk-card2:#22262A; --nk-line:rgba(255,255,255,.10); --nk-line-strong:rgba(255,255,255,.28);
+  --nk-text:#EDEFF1; --nk-text2:#B4BBC2; --nk-accent:#C6D63F; --nk-fill:#C6D63F; --nk-onfill:#0E1012;
+  --nk-attn:#F0A93B; --nk-onattn:#0E1012; --nk-ok:#45C27A; --nk-bad:#FF6B5B;
+  --nk-own:#E3B341; --nk-man:#A391F5; --nk-spe:#8AA6D8; --nk-fde:#E3825A;
+  --nk-shadow:none; --nk-seg:var(--nk-card2); --nk-segon:#3A4046;
+}
+:root[data-theme="warm"]{
+  --nk-bg:#D6CFC4; --nk-card:#E9E3D9; --nk-card2:#DDD6CB; --nk-line:rgba(52,42,32,.16); --nk-line-strong:rgba(52,42,32,.40);
+  --nk-text:#231E19; --nk-text2:#51473D; --nk-accent:#4D5800; --nk-fill:#4D5800; --nk-onfill:#FFFFFF;
+  --nk-attn:#7A4100; --nk-onattn:#FFFFFF; --nk-ok:#175A2F; --nk-bad:#A3291F;
+  --nk-own:#8A6208; --nk-man:#5E4BBF; --nk-spe:#4E627E; --nk-fde:#A84B22;
+  --nk-shadow:0 1px 2px rgba(60,40,20,.06); --nk-seg:var(--nk-card2); --nk-segon:#F4EFE7;
+}
+:root[data-theme="light"]{
+  --nk-bg:#F2F4F5; --nk-card:#FFFFFF; --nk-card2:#EBEEF0; --nk-line:rgba(17,20,23,.12); --nk-line-strong:rgba(17,20,23,.36);
+  --nk-text:#111417; --nk-text2:#4A545C; --nk-accent:#566300; --nk-fill:#566300; --nk-onfill:#FFFFFF;
+  --nk-attn:#995000; --nk-onattn:#FFFFFF; --nk-ok:#18794E; --nk-bad:#C2302A;
+  --nk-own:#A87A0E; --nk-man:#6A55D6; --nk-spe:#566C8C; --nk-fde:#C0582C;
+  --nk-shadow:0 1px 2px rgba(17,20,23,.06); --nk-seg:#E3E7EA; --nk-segon:#FFFFFF;
+}
+.shell.v3s.nks .body,.shell.v3s.nks .main{background:var(--nk-bg)}
+/* трекпад (01.11): свайп вбок у края доски не листает историю браузера (вместе с обработчиком wheel в nakopitel.js) */
+html,body{overscroll-behavior-x:none}
+.shell.nks .main{overscroll-behavior-x:none}
+.nk{--nk-font:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;font-family:var(--nk-font);color:var(--nk-text);background:var(--nk-bg);
+  font-size:17px;line-height:22px;-webkit-font-smoothing:antialiased;min-height:100%}
+.nk *,.nk-sheet *{box-sizing:border-box}
+.nk h1,.nk h2,.nk h3,.nk p,.nk-sheet h2,.nk-sheet h3,.nk-sheet p{margin:0;padding:0}
+.nk :where(button,a),.nk-sheet :where(button,a){font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left;letter-spacing:inherit;text-decoration:none}
+.nk button:disabled,.nk-sheet button:disabled{opacity:.45;cursor:default}
+.nk :focus-visible,.nk-sheet :focus-visible{outline:3px solid var(--nk-accent);outline-offset:2px}
+.nk svg.i,.nk-sheet svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.nk .ph{display:none !important}
+.nk-sp{flex:1}
+.nk-num,.nk-cnt,.nk-n{font-variant-numeric:tabular-nums}
+
+/* ── шапка (03c): ← Накопитель · Мои / Сотрудники · Все отделы ▾ · … обновить · тема · + Задача ── */
+.nk{flex:1 0 auto;display:flex;flex-direction:column}
+.nk-wrap{padding:20px 40px 0;flex:1 0 auto;display:flex;flex-direction:column} /* легенда — внизу экрана, как на рисунке */
+.nk-top{display:flex;align-items:center;gap:16px;min-height:40px}
+.nk-top h1{font-size:20px;line-height:25px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.nk-back{margin-right:-8px}
+.nk-seg{display:flex;padding:2px;gap:2px;border-radius:10px;background:var(--nk-seg);flex:none}
+.nk-seg button{height:32px;border-radius:8px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;color:var(--nk-text2)}
+.nk-seg button.on{background:var(--nk-segon);color:var(--nk-text)}
+.nk-cnt{color:var(--nk-text2);font-weight:500}
+.nk-btn{height:36px;padding:0 16px 0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;flex:none}
+.nk-btn svg.i{width:18px;height:18px}
+.nk-btn.fill{background:var(--nk-fill);color:var(--nk-onfill)}
+.nk-btn.fill svg.i{stroke-width:2.2}
+.nk-btn.sec{background:var(--nk-seg);color:var(--nk-text)}
+.nk-btn.sec svg.i{color:var(--nk-text2)}
+.nk-btn.ghost{background:none;color:var(--nk-text2);padding:0 10px}
+.nk-btn.ghost svg.i{width:16px;height:16px;color:currentColor}
+.nk-ib{width:36px;height:36px;border-radius:50%;display:grid !important;place-items:center;align-items:center;justify-content:center;flex:none;color:var(--nk-text2);background:none}
+.nk-ib:hover{color:var(--nk-text)}
+.nk-ib svg.i{width:18px;height:18px}
+.nk-ib.fill{background:var(--nk-fill);color:var(--nk-onfill)}
+.nk-ib.on{color:var(--nk-accent)}
+.nk-ib.busy svg.i{animation:nk-spin .9s linear infinite}
+.nk .nk-ib.busy:disabled{opacity:1;cursor:progress}
+@keyframes nk-spin{to{transform:rotate(360deg)}}
+.nk-rl{font-size:15px;line-height:20px;color:var(--nk-text2);white-space:nowrap;margin-right:-8px}
+.nk-rl.bad{color:var(--nk-bad);font-weight:600}
+.nk-dd{position:relative;flex:none}
+.nk-menu{position:absolute;top:44px;left:0;z-index:20;min-width:260px;padding:6px;border-radius:14px;background:var(--nk-card);box-shadow:0 8px 28px rgba(0,0,0,.28);border:1px solid var(--nk-line)}
+.nk-menu button{width:100%;height:36px;border-radius:8px;padding:0 12px;display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px;font-weight:500}
+.nk-menu button span:first-child{flex:1;white-space:nowrap}
+.nk-menu button:hover{background:var(--nk-seg)}
+.nk-menu svg.i{color:var(--nk-accent);width:16px;height:16px}
+.nk-focus{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;line-height:20px;color:var(--nk-text2)}
+.nk-focus svg.i{width:16px;height:16px}
+.nk-link{color:var(--nk-accent) !important;font-weight:600;min-height:32px;padding:0 4px}
+/* красные строки почты / YouTube (mail.js, youtube.js) — внутри Накопителя в его цветах */
+.nk .rc-alert,.nk .ml-tile{display:flex;align-items:center;gap:12px;margin-top:12px;padding:6px 12px;border-radius:12px;background:var(--nk-card);color:var(--nk-text);font-size:15px;line-height:20px;width:100%}
+.nk .rc-alert svg.i{color:var(--nk-bad)}
+.nk .rc-alert .chipbtn{margin-left:auto;height:32px;padding:0 12px;border-radius:16px;background:var(--nk-seg);font-weight:600;white-space:nowrap;flex:none}
+.nk .ml-tile .sp{flex:1}
+
+/* ── навигатор колонок: имена (видимые подсвечены), точка — есть что посмотреть, стрелки справа ── */
+.nk-colnav{display:flex;align-items:center;gap:4px;margin-top:16px;min-height:32px}
+.nk-chips{display:flex;gap:4px;flex-wrap:nowrap;min-width:0;overflow:hidden}
+.nk-chip{height:32px;border-radius:16px;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap;color:var(--nk-text2);flex:none}
+.nk-chip.on{background:var(--nk-card);color:var(--nk-text)}
+.nk-dot{width:6px;height:6px;border-radius:50%;background:var(--nk-attn);flex:none}
+.nk-colnav .nk-ib{width:32px;height:32px}
+.nk-colnav .nk-ib:disabled{opacity:.35}
+.nk-dots{display:none}
+
+/* ── доска + справа панель Фокусника. Колонки без фона, листаются вбок (как в Todoist), на ноутбуке видно 3 ── */
+.nk-main{display:flex;gap:32px;align-items:flex-start;margin-top:20px;min-width:0;flex:1}
+.nk-bw{flex:1;min-width:0;order:1}
+/* 04.11 (владелец, трекпад: «опускаю вниз — вверх не поднимается»): доска держит только свайп ВБОК (x: contain — у края не «назад»);
+   вниз / вверх над карточками уходит странице (y: auto). Было overscroll-behavior:contain на обе оси — колесо над доской не двигало
+   страницу вовсе. Проверка — scripts/scroll-check.ts. */
+.nk-board{--colw:max(300px,calc((100% - 48px) / 3));display:flex;gap:24px;align-items:flex-start;padding:0 0 4px;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;overscroll-behavior-y:auto}
+/* без scroll-snap на ноутбуке (01.11): трекпад листает колонки плавно, по пикселю; на телефоне — мягкая доводка (proximity) */
+.nk-board::-webkit-scrollbar{display:none}
+.nk-col{flex:none;width:var(--colw);display:flex;flex-direction:column;border-radius:12px}
+.nk-col.over{outline:2px dashed var(--nk-accent);outline-offset:4px}
+.nk-chd{display:flex;align-items:center;gap:8px;height:28px;padding:0 4px;margin-bottom:12px;flex:none;min-width:0}
+.nk-chd .nk-nm{font-size:17px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nk-pn{min-height:32px;margin:-2px 0;border-radius:8px}
+.nk-pn:hover{text-decoration:underline !important;text-underline-offset:3px}
+.nk-chd .nk-n{font-size:15px;line-height:20px;color:var(--nk-text2);flex:none}
+.nk-badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--nk-attn);color:var(--nk-onattn);font-size:13px;line-height:20px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;flex:none}
+.nk-cards{display:flex;flex-direction:column;gap:8px}
+.nk-note{font-size:15px;line-height:20px;color:var(--nk-text2);padding:4px 4px 8px}
+.nk-note.nk-wide{padding:16px 0}
+.nk-more{height:36px;border-radius:10px;display:flex !important;align-items:center;gap:4px;padding:0 4px;font-size:15px;line-height:20px;font-weight:600;color:var(--nk-text2) !important;flex:none;margin-top:4px;align-self:flex-start}
+.nk-more:hover{color:var(--nk-text) !important}
+.nk-more svg.i{width:16px;height:16px}
+.nk-cards+.nk-more{margin-top:8px}
+
+/* ── КАРТОЧКА (03c): 80 px, кружок состояния 20 · заголовок 15/20 до 2 строк · строка «исполнитель — срок» ── */
+.nk-card{position:relative;height:80px;background:var(--nk-card);border-radius:12px;box-shadow:var(--nk-shadow);padding:8px 14px 12px 12px;
+  display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:40px 20px;column-gap:10px;row-gap:0;cursor:pointer;flex:none;outline-offset:-2px;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nk-card[data-drag]{cursor:grab}
+.nk-card.dragging{opacity:.35}
+.nk-card.nk-new{animation:nk-in .14s ease-out}
+@keyframes nk-in{from{transform:translateY(6px)}to{transform:none}}
+/* 03.11: только что созданная задача — коротко подсвечена обводкой акцента (2,4 с, гаснет), первой в своей колонке */
+.nk-card.nk-hl{animation:nk-hl 2.4s ease-out}
+@keyframes nk-hl{0%,40%{outline:2px solid var(--nk-accent)}100%{outline:2px solid transparent}}
+.nk-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;cursor:grabbing;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:.96}
+.nk-board.dnd .nk-col[data-drop]{outline:1px solid var(--nk-line-strong);outline-offset:4px}
+.nk-card.done .nk-tt{color:var(--nk-text2);text-decoration:line-through}
+/* кружок: пустой — не начато, наполовину — в работе, красный «!» — не получается, полный с галочкой — сделано, проверить */
+.nk-ck{width:32px;height:32px;margin:-4px -6px -8px;display:grid !important;place-items:center;flex:none;border-radius:50%;color:var(--nk-line-strong)}
+.nk-ck svg{width:20px;height:20px;display:block}
+.nk-ck.st-go,.nk-ck.st-ok{color:var(--nk-text2)}
+.nk-ck.st-bad{color:var(--nk-bad)}
+.nk-ck.ro{cursor:inherit}
+button.nk-ck:hover{color:var(--nk-text)}
+button.nk-ck.st-bad:hover{color:var(--nk-bad)}
+.nk-tt{font-size:15px;line-height:20px;font-weight:500;height:40px;overflow:hidden;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere}
+.nk-meta{grid-column:2;display:flex;align-items:center;gap:12px;height:20px;min-width:0;font-size:15px;line-height:20px;color:var(--nk-text2)}
+.nk-who{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.nk-due{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+.nk-due.late{color:var(--nk-attn);font-weight:600}
+/* роль — не на карточке (03c); выбор роли остаётся: значок появляется только при наведении / фокусе */
+.nk-rb{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;display:grid !important;place-items:center;
+  background:var(--nk-card) !important;color:var(--nk-text2);visibility:hidden}
+.nk-rb svg.i{width:16px;height:16px;stroke-width:2}
+.nk-card:hover .nk-rb,.nk-card:focus-within .nk-rb{visibility:visible}
+.nk-rb:hover{color:var(--nk-text)}
+
+/* ── панель Фокусника (03c): «Сегодня» — одноцветные кольца ролей и время в ряд; «Важное» — строки, «Взять» обводкой ── */
+.nk-fk{flex:none;order:2;width:336px;position:sticky;top:8px;background:var(--nk-card);border-radius:16px;padding:16px 20px 12px;display:flex;flex-direction:column}
+.nk-fh{display:flex;align-items:baseline;gap:8px}
+.nk-fh h2{font-size:17px;line-height:22px;font-weight:600}
+.nk-sum{margin-left:auto;font-size:15px;line-height:20px;color:var(--nk-text2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nk-calm{font-size:15px;line-height:20px;color:var(--nk-text2);margin-top:2px}
+.nk-rt{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px}
+.nk-rr{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;line-height:20px;color:var(--nk-text2);font-variant-numeric:tabular-nums}
+.nk-rrg{position:relative;width:32px;height:32px;flex:none;color:var(--nk-text2)}
+.nk-rg{width:32px;height:32px;transform:rotate(-90deg);display:block}
+.nk-rg circle{fill:none;stroke-width:2.5}
+.nk-rg .tr{stroke:var(--nk-line)}
+.nk-rg .vl{stroke:var(--nk-text);stroke-linecap:round}
+.nk-rrg svg.i{position:absolute;left:9px;top:9px;width:14px;height:14px;stroke-width:2}
+.nk-fsep{height:1px;background:var(--nk-line);margin:16px 0 4px}
+.nk-fh2{margin-top:8px}
+.nk-f3{display:flex;flex-direction:column}
+.nk-fr{padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;border-bottom:1px solid var(--nk-line);min-width:0}
+.nk-fr:last-child{border-bottom:0}
+.nk-frt{grid-column:1;grid-row:1;min-width:0;font-size:15px !important;line-height:20px;font-weight:600 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block !important;
+  padding:6px 0 !important;margin:-6px 0;min-height:32px}
+.nk-frt:hover{text-decoration:underline !important;text-underline-offset:3px}
+.nk-why{grid-column:1;grid-row:2;font-size:15px;line-height:20px;color:var(--nk-text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nk-take{grid-column:2;grid-row:1/3;align-self:center;height:32px;border-radius:16px;padding:0 12px;display:inline-flex !important;align-items:center;
+  font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;color:var(--nk-accent) !important;box-shadow:inset 0 0 0 1px var(--nk-line-strong)}
+.nk-take:hover{box-shadow:inset 0 0 0 1px var(--nk-accent)}
+.nk-other{margin-top:4px;height:36px;width:100%;display:flex !important;align-items:center;justify-content:center;gap:6px;font-size:15px;line-height:20px;font-weight:600;color:var(--nk-text2) !important}
+.nk-other:hover{color:var(--nk-text) !important}
+.nk-other svg.i{width:16px;height:16px}
+.nk-fk .nk-note{padding:12px 0 4px}
+
+/* ── легенда (03c) — одна строка внизу, 8 одноцветных значков одного размера: 20×20, глиф 16, одна ось ── */
+.nk-legend{display:flex;flex-wrap:nowrap;align-items:center;gap:20px;height:56px;margin-top:24px;border-top:1px solid var(--nk-line);font-size:15px;line-height:20px;color:var(--nk-text2);white-space:nowrap;flex:none}
+.nk-lg{display:flex;align-items:center;gap:8px;white-space:nowrap;height:20px;flex:none}
+.nk-lc{width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--nk-text2)}
+.nk-lc svg,.nk-lc>span{width:16px;height:16px;display:block}
+.nk-lc svg.i{stroke-width:2}
+.nk-lc .late{color:var(--nk-attn)}
+.nk-lc .st-bad{color:var(--nk-bad)}
+.nk-sep{width:1px;height:16px;background:var(--nk-line-strong);flex:none}
+
+/* ── окна поверх: «Восстановление», «Агенты», новая задача (карточки — окно задачи 9a, task-card.css) ── */
+.nk-sheet{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;border-radius:20px;background:var(--nk-card);color:var(--nk-text);box-shadow:0 12px 40px rgba(0,0,0,.35);
+  font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:22px}
+.nk-sheet.wide{width:min(720px,calc(100vw - 32px))}
+.nk-sh-h{display:flex;align-items:center;gap:12px;padding:16px 16px 8px 24px}
+.nk-sh-h h2{flex:1;font-size:20px;line-height:25px;font-weight:600}
+.nk-sh-b{padding:8px 24px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.nk-form{display:flex;flex-direction:column;gap:12px}
+.nk-form input,.nk-form textarea{font:inherit;font-size:17px;line-height:22px;color:var(--nk-text);background:var(--nk-card2);border:1px solid var(--nk-line);border-radius:12px;padding:12px 14px;width:100%}
+.nk-form input{height:48px}
+.nk-form textarea{resize:vertical;min-height:72px}
+.nk-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nk-chip2{height:44px;min-width:44px;border-radius:22px;padding:0 14px;display:inline-flex !important;align-items:center;justify-content:center;gap:8px;background:var(--nk-seg);font-size:15px;line-height:20px;font-weight:600;white-space:nowrap}
+.nk-chip2.on{box-shadow:inset 0 0 0 2px var(--nk-accent)}
+/* приоритет и роль — только в окне «Новая задача» (на карточке их нет, 03c) */
+.nk-pr{width:22px;height:22px;display:grid;place-items:center;flex:none}
+.nk-pr>span{width:18px;height:18px;border-radius:50%;border:2px solid var(--pc)}
+.nk-pr.p1{--pc:var(--nk-attn)}.nk-pr.p2{--pc:var(--nk-accent)}.nk-pr.p3{--pc:var(--nk-text2)}.nk-pr.p4{--pc:var(--nk-line-strong)}
+.nk-ri{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--rc) 20%,transparent);color:var(--rc)}
+.nk-ri svg.i{width:13px;height:13px;stroke-width:2.2}
+.nk-ri.own{--rc:var(--nk-own)}.nk-ri.man{--rc:var(--nk-man)}.nk-ri.spe{--rc:var(--nk-spe)}.nk-ri.fde{--rc:var(--nk-fde)}
+.nk-chip2 svg.i{width:18px;height:18px}
+
+/* ── телефон: панель Фокусника сверху («Сейчас»), под ней одна колонка, свайп, сверху точки ── */
+@media (max-width:760px){
+  .nk .ph{display:flex !important}.nk .dt{display:none !important}
+  .nk-fh h2 .ph{display:inline !important}
+  .nk-wrap{padding:8px 16px 24px}
+  .nk-top{gap:8px}
+  .nk-top h1{flex:1;font-size:28px;line-height:34px}
+  .nk-top .nk-sp{display:none}
+  .nk-back{margin-right:0}
+  .nk-ib{width:44px;height:44px}
+  .nk-whose.ph{margin-top:8px;width:100%}
+  .nk-whose.ph button{flex:1;height:44px}
+  .nk-menu{left:auto;right:-52px;min-width:260px}
+  .nk-menu button{height:44px}
+  .nk-main{flex-direction:column;align-items:stretch;gap:0}
+  .nk-fk{order:0;width:auto;position:static;padding:12px 16px 16px;margin-bottom:4px}
+  .nk-take{height:44px;border-radius:22px}
+  .nk-frt{padding:12px 0 !important;margin:-12px 0;min-height:44px}
+  .nk-other{height:44px;border-radius:22px}
+  .nk-bw{margin:0 -16px}
+  .nk-dots{display:flex;justify-content:center;align-items:center;gap:8px;height:28px;margin-top:4px}
+  .nk-dots i{width:8px;height:8px;border-radius:4px;background:var(--nk-line-strong);display:block;transition:width .15s}
+  .nk-dots i.on{width:20px;background:var(--nk-text)}
+  .nk-board{--colw:calc(100vw - 16px - 12px - 16px);gap:24px;padding:0 16px 8px;scroll-padding-left:16px;align-items:flex-start;scroll-snap-type:x proximity}
+  .nk-col{scroll-snap-align:start}
+  .nk-chd{padding:0 4px;height:44px;margin-bottom:4px}
+  .nk-ck{width:44px;height:44px;margin:-12px}
+  .nk-pn{min-height:44px}
+  .nk-more{height:44px;padding:0 16px}
+  .nk-note.nk-wide{padding:16px}
+  .nk-sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:88vh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .nk-sheet.wide{width:100%}
+  .nk-sh-b{padding:8px 16px 24px}
+}
+@media (prefers-reduced-motion:reduce){.nk-dots i{transition:none}.nk-board{scroll-behavior:auto}.nk-card.nk-new,.nk-card.nk-hl{animation:none}.nk-card.nk-hl{outline:2px solid var(--nk-accent)}.nk-ib.busy svg.i{animation-duration:2.5s}}

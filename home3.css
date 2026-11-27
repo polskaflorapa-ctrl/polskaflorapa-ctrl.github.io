@@ -1,0 +1,317 @@
+/* CEOroom — главная «Пункт управления», три экрана (app/home3.js), меню слева и нижняя панель телефона.
+   Рисунки: (закрытая папка)/redesign-apple/glavnaya-v3/ (A — календарь сверху, B — три колонки, телефон) и nav-sidebar/.
+   Цвета — токены Накопителя 03c (--nk-*, app/nakopitel.css): одна палитра у главной, меню и Накопителя, три темы.
+   Размеры — по Google Календарю и Todoist (отзыв 01.11 «то растянутые, то сплюснутые»):
+   час 48 px (телефон 52), шапка дней 64, колонка времени 56 (телефон 48), события 13/12 px; календарь на экране A ≈ 680 px;
+   строка задачи 48 px; карточка задачи Фокусника ≤ 140 px; плитка Power Manager 80 px; колонка Накопителя 280–320 px. */
+
+/* ══ меню разделов слева (компьютер) ══ */
+.shell{flex-direction:row}
+.scol{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.sb{display:none}
+@media (min-width:900px){
+  .sb{display:flex;flex-direction:column;flex:none;width:248px;padding:20px 12px 16px;border-right:1px solid var(--nk-line);background:var(--nk-bg);color:var(--nk-text);
+    font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:20px;-webkit-font-smoothing:antialiased;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+  .shell.noside .side{display:none}
+  /* прежний верх экранов «Календарь», «Доска», «Безопасность»: логотип, «домой» и аккаунт — теперь в меню слева */
+  .topbar>[data-go="home"],.topbar .logo,.topbar .av,.topbar .menu{display:none}
+}
+.sb *{box-sizing:border-box}
+.sb :where(button){font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left;letter-spacing:inherit;padding:0}
+.sb :focus-visible{outline:3px solid var(--nk-accent);outline-offset:2px}
+.sb svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.sb-h{display:flex;align-items:center;gap:10px;height:40px;padding-left:6px;flex:none}
+.sb-mk{width:28px;height:28px;border-radius:8px;background:var(--nk-fill);color:var(--nk-onfill);display:grid;place-items:center;flex:none}
+.sb-mk svg.i{width:16px;height:16px;stroke-width:2.2}
+.sb-brand{font-size:17px;line-height:22px;font-weight:700;white-space:nowrap}
+.sb-ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--nk-text2);flex:none}
+.sb-ib:hover{color:var(--nk-text);background:var(--nk-card)}
+.sb-h .sb-ib{margin-left:auto}
+.sb-qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;flex:none}
+.sb-qb{height:36px;border-radius:18px;background:var(--nk-card);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;white-space:nowrap}
+.sb-qb svg.i{width:16px;height:16px;color:var(--nk-text2)}
+.sb-qb:hover{background:var(--nk-card2)}
+.sb-grp{display:flex;flex-direction:column;gap:2px;margin-top:16px;flex:none}
+.sb-grp+.sb-grp{border-top:1px solid var(--nk-line);padding-top:12px;margin-top:12px}
+.sb-it{height:36px;border-radius:10px;padding:0 10px;display:flex;align-items:center;gap:12px;font-weight:500;white-space:nowrap}
+.sb-it:hover{background:var(--nk-card)}
+.sb-ic{width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--nk-text2);position:relative}
+.sb-it.on{background:var(--nk-card2);font-weight:600}
+.sb-it.on .sb-ic{color:var(--nk-accent)}
+.sb-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--nk-attn);color:var(--nk-onattn);font-size:13px;line-height:20px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;flex:none}
+.sb-f{margin-top:auto;border-top:1px solid var(--nk-line);padding:12px 0 0 10px;display:flex;align-items:center;gap:10px;position:relative;flex:none}
+.sb-av{width:32px;height:32px;border-radius:50%;background:var(--nk-card2);display:grid !important;place-items:center;font-weight:600;flex:none;text-align:center !important}
+.sb-who-n{font-weight:500;white-space:nowrap}
+.sb-f>.sb-ib:last-of-type{margin-left:auto}
+.sb-menu{position:absolute;left:0;bottom:52px;z-index:40;min-width:220px;padding:6px;border-radius:14px;background:var(--nk-card);border:1px solid var(--nk-line);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.sb-who{padding:8px 12px;color:var(--nk-text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.sb-menu button{width:100%;height:36px;border-radius:8px;padding:0 12px;display:flex;align-items:center;gap:10px}
+.sb-menu button:hover{background:var(--nk-card2)}
+/* свёрнутое меню — полоса значков 72 px (рисунок sidebar-1440-mini) */
+.sb.mini{width:72px;padding:20px 12px 16px;align-items:center}
+.sb.mini .sb-h{padding:0;justify-content:center}
+.sb.mini .sb-brand,.sb.mini .sb-tx,.sb.mini .sb-who-n,.sb.mini .sb-qb span{display:none}
+.sb.mini .sb-qa{grid-template-columns:1fr;gap:8px}
+.sb.mini .sb-qb{width:48px;height:36px}
+.sb.mini .sb-grp{width:48px}
+.sb.mini .sb-it{width:48px;padding:0;justify-content:center}
+.sb.mini .sb-ic .sb-badge{position:absolute;left:12px;top:-8px;margin:0;box-shadow:0 0 0 2px var(--nk-bg)}
+.sb.mini .sb-f{flex-direction:column;padding:12px 0 0;width:48px;gap:8px}
+.sb.mini .sb-f>.sb-ib:last-of-type{margin-left:0}
+.sb.mini .sb-menu{left:56px;bottom:0}
+
+/* ══ нижняя панель телефона: Главная · Накопитель · Задачи · Календарь · Ещё ══ */
+@media (max-width:899px){
+  .shell.v3s .tabbar{display:grid}
+  .tabbar{background:var(--nk-bg);border-top:1px solid var(--nk-line);height:calc(64px + var(--safe-b,0px));padding:6px 4px calc(6px + var(--safe-b,0px))}
+}
+.tb3{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;color:var(--nk-text2);font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:20px;font-weight:500;letter-spacing:-.3px;white-space:nowrap;border:0;background:none;cursor:pointer}
+.tb3 .ic{position:relative;width:28px;height:24px;display:grid;place-items:center}
+.tb3 svg.i{width:22px;height:22px}
+.tb3.on{color:var(--nk-text)}
+.tb3.on .ic{color:var(--nk-accent)}
+.tb3 .sb-badge{position:absolute;left:18px;top:-8px;margin:0;box-shadow:0 0 0 2px var(--nk-bg)}
+@media (max-width:360px){.tb3{font-size:13px;letter-spacing:-.4px}}
+/* окно «Ещё» (рисунок sidebar-phone-more) */
+.ms-sheet{position:fixed;z-index:31;left:0;right:0;bottom:calc(64px + var(--safe-b,0px));max-height:80vh;overflow-y:auto;border-radius:20px 20px 0 0;background:var(--nk-card);color:var(--nk-text);
+  font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:22px;padding:8px 16px 8px}
+.ms-sheet :where(button){font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left;padding:0}
+.ms-sheet svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ms-grab{display:block;width:36px;height:5px;border-radius:3px;background:var(--nk-line-strong);margin:0 auto 12px}
+.ms-qa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.ms-qa .sb-qb{height:44px;border-radius:22px;background:var(--nk-card2);font-size:17px}
+.ms-row{width:100%;height:52px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--nk-line) !important}
+.ms-row:last-child{border-bottom:0 !important}
+.ms-row>span:first-of-type{flex:1}
+.ms-row>svg.i:first-child{color:var(--nk-text2)}
+.ms-row .ms-ch{color:var(--nk-text2);width:18px;height:18px}
+.ms-val{color:var(--nk-text2);font-size:15px}
+@media (min-width:900px){.ms-sheet{display:none}}
+
+/* ══ главная ══ */
+.shell.h3s .body,.shell.h3s .main{background:var(--nk-bg)}
+.h3{font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--nk-text);font-size:15px;line-height:20px;-webkit-font-smoothing:antialiased;min-height:100%}
+.h3 *{box-sizing:border-box}
+.h3 h1,.h3 h2,.h3 h3,.h3 p{margin:0;padding:0}
+.h3 :where(button,a):where(:not(.nk *)){font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left;letter-spacing:inherit;text-decoration:none;padding:0}
+.h3 :focus-visible{outline:3px solid var(--nk-accent);outline-offset:2px}
+.h3 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.h3-sp{flex:1}
+.h3-wrap{padding:0 32px 32px;max-width:1680px;margin:0 auto}
+.h3-top{position:sticky;top:0;z-index:6;background:var(--nk-bg);height:76px;padding-top:12px;display:flex;align-items:center;gap:16px}
+.h3-top h1{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.h3-drw{position:relative;flex:none}
+.h3-chip{height:32px;display:inline-flex !important;align-items:center;gap:8px;padding:0 14px 0 4px !important;border-radius:16px;background:var(--nk-card2) !important;font-weight:600 !important;white-space:nowrap}
+.h3-chip.off{padding-left:10px !important;color:var(--nk-text2) !important}
+.h3-chip.off svg.i{width:16px;height:16px}
+.h3-menu{position:absolute;top:40px;left:0;z-index:20;min-width:240px;padding:6px;border-radius:14px;background:var(--nk-card);border:1px solid var(--nk-line);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.h3-menu button{width:100%;height:40px;border-radius:8px;padding:0 10px !important;display:flex;align-items:center;gap:10px;font-weight:500}
+.h3-menu button span:nth-child(2){flex:1;white-space:nowrap}
+.h3-menu button:hover{background:var(--nk-card2) !important}
+.h3-menu svg.i:last-child{width:16px;height:16px;color:var(--nk-accent)}
+.h3-seg{display:flex;padding:2px;gap:2px;border-radius:12px;background:var(--nk-seg);flex:none}
+.h3-seg button{height:32px;padding:0 14px !important;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600 !important;color:var(--nk-text2) !important;white-space:nowrap}
+.h3-seg button.on{background:var(--nk-segon) !important;color:var(--nk-text) !important}
+.h3-seg.sm button{height:28px;padding:0 12px !important}
+.h3-top .h3-seg{margin-left:8px}
+.h3-page{display:flex;flex-direction:column;gap:24px;margin-top:8px}
+.h3c{background:var(--nk-card);border-radius:20px;padding:20px;min-width:0;box-shadow:var(--nk-shadow)}
+.h3-hd{display:flex;align-items:center;gap:10px;height:28px;flex:none}
+.h3-hd>svg.i{color:var(--nk-accent)}
+.h3-hd h2{font-size:20px;line-height:25px;font-weight:600;white-space:nowrap}
+.h3-n{margin-left:auto;font-size:15px;font-weight:600;color:var(--nk-text2);white-space:nowrap}
+.h3-ib{width:32px;height:32px;border-radius:50%;display:grid !important;place-items:center;color:var(--nk-text2) !important;flex:none}
+.h3-ib:hover{color:var(--nk-text) !important;background:var(--nk-card2) !important}
+.h3-ib.big{width:44px;height:44px;background:var(--nk-seg) !important;color:var(--nk-text) !important}
+.h3-pill{height:32px;padding:0 14px !important;border-radius:16px;background:var(--nk-seg) !important;font-weight:600 !important;white-space:nowrap;flex:none}
+.h3-note{font-size:15px;color:var(--nk-text2);padding:8px 0}
+.h3-more{height:32px;display:inline-flex !important;align-items:center;gap:4px;font-weight:600 !important;color:var(--nk-text2) !important;margin-top:4px}
+.h3-more svg.i{width:16px;height:16px}
+/* значок роли: кружок 28 px (sm — 24) — один на календаре, Фокуснике и в меню роли дня */
+.h3-ri{width:28px;height:28px;border-radius:50%;display:grid !important;place-items:center;flex:none;background:color-mix(in srgb,var(--rc,var(--nk-text2)) 22%,transparent) !important;color:var(--rc,var(--nk-text2)) !important}
+.h3-ri svg.i{width:16px;height:16px;stroke-width:2}
+.h3-ri.sm{width:24px;height:24px}
+.h3-ri.sm svg.i{width:14px;height:14px}
+.r-own{--rc:var(--nk-own)}.r-man{--rc:var(--nk-man)}.r-spe{--rc:var(--nk-spe)}.r-fde{--rc:var(--nk-fde)}.r-rec{--rc:var(--nk-ok)}
+.k-task{--rc:var(--nk-attn)}.k-slot{--rc:var(--nk-accent)}.k-none{--rc:var(--nk-text2)}
+
+/* ── календарь как в Google ── */
+.hc{--ax:56px;display:flex;flex-direction:column;padding:12px 20px 16px}
+.hc-h{display:flex;align-items:center;gap:8px;height:40px;flex:none}
+.hc-h>svg.i{color:var(--nk-accent)}
+.hc-ttl{font-size:20px;line-height:25px;font-weight:600;white-space:nowrap;margin:0 8px 0 4px}
+.hc-arr{display:flex;gap:2px}
+.hc-days{display:grid;grid-template-columns:var(--ax) repeat(var(--n),minmax(0,1fr));height:64px;margin-top:8px;border-bottom:1px solid var(--nk-line);flex:none}
+.hc-dh{display:flex !important;align-items:center;gap:8px;padding:0 10px !important;border-left:1px solid var(--nk-line) !important;min-width:0}
+.hc-dh:hover .hc-dn{background:var(--nk-card2)}
+.hc-wd{font-size:13px;line-height:16px;font-weight:500;color:var(--nk-text2)}
+.hc-dn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:25px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.hc-dh.today{background:color-mix(in srgb,var(--nk-accent) 7%,transparent) !important}
+.hc-dh.today .hc-wd{color:var(--nk-text)}
+.hc-dh.today .hc-dn,.hc-dh.today:hover .hc-dn{background:var(--nk-fill);color:var(--nk-onfill)}
+.hc-dh .h3-ri{margin-left:auto}
+.hc-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:8px;flex:none;max-width:560px}
+.hc-sd{display:flex !important;flex-direction:column;align-items:center;gap:4px;padding:4px 0 6px !important;border-radius:12px}
+.hc-sd .hc-dn{font-size:17px;line-height:22px}
+.hc-sd.on .hc-dn{box-shadow:inset 0 0 0 2px var(--nk-line-strong)}
+.hc-sd.today .hc-dn{background:var(--nk-fill);color:var(--nk-onfill);box-shadow:none}
+.hc-sd.today .hc-wd{color:var(--nk-text)}
+.hc-sd i{width:16px;height:3px;border-radius:2px;background:var(--rc,transparent)}
+.hc-ad{display:grid;grid-template-columns:var(--ax) minmax(0,1fr);border-bottom:1px solid var(--nk-line);padding:4px 0;flex:none}
+.hc-adl{font-size:13px;line-height:16px;color:var(--nk-text2);text-align:right;padding:4px 8px 0 0}
+.hc-adg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:24px;gap:2px 4px}
+.hc-ae{height:24px;border-radius:6px;padding:0 8px !important;font-size:13px;line-height:24px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  background:color-mix(in srgb,var(--rc) 22%,var(--nk-card)) !important}
+/* 04.11: без overscroll-behavior:contain — дошли часы календаря до края, колесо дальше двигает страницу (иначе страница «застревала»:
+   опустил вниз, календарь оказался под курсором — вверх уже не поднять). Проверка — scripts/scroll-check.ts. */
+.hc-scroll{position:relative;overflow-y:auto;overflow-x:hidden;height:clamp(336px,calc(100vh - 330px),480px);scrollbar-width:thin;flex:none}
+.hc-body{position:relative;display:grid;grid-template-columns:var(--ax) minmax(0,1fr)}
+.hc-axis{position:relative}
+.hc-axis span{position:absolute;right:8px;transform:translateY(-50%);font-size:13px;line-height:16px;color:var(--nk-text2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hc-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));background-image:linear-gradient(to bottom,var(--nk-line) 1px,transparent 1px);background-size:100% var(--rh)}
+.hc-col{position:relative;border-left:1px solid var(--nk-line);min-width:0}
+.hc-col.today{background:color-mix(in srgb,var(--nk-accent) 6%,transparent)}
+.hc-ev{position:absolute;z-index:1;border-radius:6px;padding:3px 6px 3px 9px !important;overflow:hidden;display:flex !important;flex-direction:column;
+  background:color-mix(in srgb,var(--rc) 24%,var(--nk-card)) !important;box-shadow:inset 3px 0 0 var(--rc);color:var(--nk-text)}
+.hc-ev:hover{background:color-mix(in srgb,var(--rc) 34%,var(--nk-card)) !important}
+.hc-ev b{font-size:13px;line-height:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-ev span{font-size:13px;line-height:16px;color:var(--nk-text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-ev.one{flex-direction:row;align-items:center;gap:6px;padding-top:0 !important;padding-bottom:0 !important}
+.hc-ev.one b{min-width:0}
+.hc-ev.one span{flex:none}
+.hc-ev.past{opacity:.62}
+.hc-ev.done b{text-decoration:line-through}
+.hc-free{position:absolute;left:4px;right:4px;border:1.5px dashed var(--nk-line-strong);border-radius:6px;display:flex;justify-content:center;padding-top:6px;color:var(--nk-text2);font-size:13px;line-height:16px;font-weight:600;pointer-events:none}
+.hc-free span{display:flex;align-items:center;gap:6px;height:16px;white-space:nowrap}
+.hc-free svg.i{width:14px;height:14px}
+.hc-now{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--nk-accent);z-index:2;pointer-events:none}
+.hc-now::before{content:"";position:absolute;left:-6px;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--nk-accent)}
+.hc-note{font-size:13px;line-height:16px;color:var(--nk-text2);padding-top:8px}
+.hc-leg{display:flex;align-items:center;gap:20px;height:28px;margin-top:12px;font-size:13px;line-height:16px;font-weight:500;color:var(--nk-text2);white-space:nowrap;flex:none}
+.hc-lg{display:flex;align-items:center;gap:8px}
+.hc-lfree{width:20px;height:14px;border:1.5px dashed var(--nk-line-strong);border-radius:4px;display:block}
+.hc-lnow{width:20px;height:0;border-top:2px solid var(--nk-accent);display:block}
+.hc-sep{width:1px;height:16px;background:var(--nk-line-strong)}
+/* узкий календарь дня (экран «Фокус», «Компания»): высота — по соседям, без полосы недели */
+.hc-mini{padding:20px 16px 16px 12px}
+.hc-mini .h3-hd{padding-left:8px}
+.hc-mini .hc-scroll{flex:1 1 0;height:auto;min-height:288px;margin-top:12px}
+.hc-mini .hc-note{padding-left:8px}
+
+/* ── раскладка блоков ── */
+.h3-duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(360px,1fr);gap:24px;align-items:stretch}
+.h3-fkday{grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);align-items:stretch}
+.h3-tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.h3-tri>.h3c,.h3-fkday>.h3c{display:flex;flex-direction:column}
+@media (min-width:900px) and (max-width:1199px){
+  .h3-tri{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .h3-tri>.hc{grid-row:span 2}
+  .h3-duo,.h3-fkday{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ── Фокусник ── */
+.fk{display:flex;flex-direction:column;container-type:inline-size}
+.fk-prog{display:flex;align-items:center;gap:12px;margin-left:auto;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap}
+.fk-segs{display:flex;gap:4px;width:120px}
+.fk-segs i{flex:1;height:6px;border-radius:3px;background:var(--nk-card2)}
+.fk-segs i.d{background:var(--nk-accent)}
+.fk.dense .fk-prog{margin:12px 0 0}
+.fk.dense .fk-segs{flex:1;width:auto}
+.fk-info{margin-left:4px}
+.fk.dense .fk-info{margin-left:auto}
+.fk-line{margin-top:8px;font-size:15px;line-height:20px}
+.fk-t1{margin-top:12px;background:var(--nk-card2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.fk-tx{min-width:0;flex:1}
+.fk-meta{display:flex;align-items:center;gap:8px;height:24px;font-size:15px;line-height:20px;font-weight:600;color:var(--nk-text2);white-space:nowrap}
+.fk-meta .h3-ri{width:24px;height:24px}
+.fk-meta .h3-ri svg.i{width:14px;height:14px}
+.fk-h{margin-top:6px;font-size:20px;line-height:25px;font-weight:700;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.fk-h button{display:inline;font-weight:700 !important}
+.fk-h button:hover{text-decoration:underline !important;text-underline-offset:3px}
+.fk-why{margin-top:4px;font-size:15px;line-height:20px;color:var(--nk-text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fk-acts{display:flex;gap:8px;flex:none;align-items:center}
+.h3-btn{height:40px;padding:0 16px 0 12px !important;border-radius:20px;display:inline-flex !important;align-items:center;justify-content:center;gap:8px;font-size:15px;line-height:20px;font-weight:600 !important;white-space:nowrap;flex:none}
+.h3-btn svg.i{width:18px;height:18px}
+.h3-btn.fill{background:var(--nk-fill) !important;color:var(--nk-onfill) !important}
+.h3-btn.fill svg.i{stroke-width:2.2}
+.h3-btn.ghost{color:var(--nk-text) !important}
+.h3-btn.ghost svg.i{color:var(--nk-text2)}
+.h3-btn.ghost:hover{background:var(--nk-seg) !important}
+@container (min-width:540px){
+  .fk-t1{flex-direction:row;align-items:center;gap:20px}
+  .fk-acts{flex-direction:column;align-items:stretch}
+}
+.fk-t1.empty .fk-h{font-size:17px;line-height:22px;font-weight:600}
+.fk-rows{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fk-row{height:48px;display:flex;align-items:center;gap:8px;padding:0 10px 0 4px;border-radius:12px;background:var(--nk-card2)}
+.fk-ck{width:36px;height:36px;display:grid !important;place-items:center;flex:none;border-radius:50%}
+.fk-ck span{width:20px;height:20px;border-radius:50%;border:2px solid var(--nk-line-strong);display:block}
+.fk-ck:hover span{border-color:var(--nk-accent)}
+.fk-rt{flex:1;min-width:0;font-size:15px;line-height:20px;font-weight:500 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:48px}
+.fk-rt:hover{text-decoration:underline !important;text-underline-offset:3px}
+.fk-row .h3-ri{width:24px;height:24px}
+.fk-row .h3-ri svg.i{width:14px;height:14px}
+
+/* ── Power Manager ── */
+.pm{display:flex;flex-direction:column;container-type:inline-size}
+.pm-ins{margin-top:8px;font-size:15px;line-height:20px}
+.pm-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.pm-kpi{border-radius:14px;background:var(--nk-card2) !important;padding:10px !important;position:relative;display:flex !important;min-width:0}
+.pm-kpi:hover{box-shadow:inset 0 0 0 1px var(--nk-line-strong)}
+.pm-kpi>svg.i{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--nk-text2)}
+.pm-kpi .v{font-size:28px;line-height:34px;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.pm-kpi .v i{width:8px;height:8px;border-radius:50%;background:var(--nk-attn);display:block}
+/* узкий Power Manager — плитки 2×2 строкой «цифра · подпись» 56 px, широкий — 4 в ряд по 80 px */
+.pm-kpi{height:56px;flex-direction:row ;align-items:center;justify-content:flex-start ;gap:10px}
+.pm-kpi>svg.i{display:none}
+@container (max-width:379px){.pm-kpi{height:72px;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:0}} /* узкая колонка экрана «Фокус» */
+@container (min-width:520px){.pm-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pm-kpi{height:80px;flex-direction:column ;align-items:stretch;justify-content:flex-end ;gap:0}.pm-kpi>svg.i{display:block}}
+.pm-kpi .c{font-size:15px;line-height:20px;font-weight:600;color:var(--nk-text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-deps{margin-top:8px;display:flex;flex-direction:column}
+.pm-dep{height:40px;display:flex !important;align-items:center;gap:10px;border-top:1px solid var(--nk-line) !important;min-width:0}
+.pm-dep:first-child{border-top:0 !important}
+.pm-dep svg.i{width:18px;height:18px;color:var(--nk-text2)}
+.pm-dep .dn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-dep .dn b{font-weight:600}
+.pm-dep .dn span{color:var(--nk-text2)}
+.pm-dep .dc{font-size:17px;line-height:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.pm-dep .dc.a{color:var(--nk-attn)}.pm-dep .dc.o{color:var(--nk-ok)}
+.pm-dep:hover .dn b{text-decoration:underline;text-underline-offset:3px}
+.pm-wide .pm-deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+.pm-wide .pm-dep:nth-child(-n+3){border-top:0 !important}
+.pm-wide .h3-more{grid-column:1 / -1}
+
+/* ── Накопитель внутри главной (nakopitel.js view({ embed: true })) ── */
+.h3-nk .nk{min-height:0;background:var(--nk-card);border-radius:20px;box-shadow:var(--nk-shadow)}
+.h3-nk .nk-wrap{padding:16px 20px 16px}
+.nk-emb .nk-top{gap:12px}
+.nk-emb .nk-hi{color:var(--nk-accent);display:grid;place-items:center}
+.nk-emb .nk-h2{font-size:20px;line-height:25px;font-weight:600;white-space:nowrap;margin-right:4px}
+.nk-emb .nk-colnav{margin-top:12px}
+.nk-emb .nk-main{margin-top:12px}
+.nk-emb .nk-board{--colw:clamp(280px,calc((100% - 48px) / 3),320px)}
+.nk-emb .nk-card,.nk-emb .nk-rb{background:var(--nk-card2) !important}
+.nk-emb .nk-chip.on{background:var(--nk-card2)}
+
+/* ══ телефон ══ */
+@media (max-width:899px){
+  .h3-wrap{padding:0 16px 24px}
+  .h3-top{height:64px;padding-top:8px;gap:12px}
+  .h3-top h1{flex:1;min-width:0;font-size:min(28px,6.6vw);overflow:hidden;text-overflow:ellipsis}
+  .h3-seg.ph{display:flex;margin-top:4px}
+  .h3-seg.ph button{flex:1;height:36px}
+  .h3-page{gap:16px;margin-top:16px}
+  .h3c{padding:16px}
+  .hc{--ax:48px;padding:12px 12px 12px}
+  .hc-h{padding-left:4px}
+  .hc-scroll{height:clamp(360px,calc(100svh - 330px),640px)}
+  .fk-acts .h3-btn{flex:1;height:44px;border-radius:22px}
+  .fk-t1{padding:14px}
+  .h3-nk .nk-wrap{padding:12px 0 8px}
+  .h3-nk .nk-top{padding:0 16px}
+  .h3-nk .nk-whose.ph{margin:8px 16px 0;width:auto}
+  .h3-nk .nk-board{--colw:calc(100vw - 32px - 32px)}
+}
+@media (prefers-reduced-motion:reduce){.hc-scroll{scroll-behavior:auto}}

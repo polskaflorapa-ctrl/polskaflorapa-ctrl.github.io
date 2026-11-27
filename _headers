@@ -1,0 +1,13 @@
+# Cloudflare Pages: заголовки для всех файлов приложения
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: microphone=(self), camera=(), geolocation=()
+  X-Robots-Tag: noindex, nofollow
+/sw.js
+  Cache-Control: no-cache
+/favicon.ico
+  Content-Type: image/x-icon
+/icons/*.ico
+  Content-Type: image/x-icon

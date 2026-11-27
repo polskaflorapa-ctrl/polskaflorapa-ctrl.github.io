@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CEOroom</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<style>
+  :root { --bg:#ffffff; --fg:#1b1f1d; --muted:#5b6560; --accent:#065231; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0d0e; --fg:#e8ece9; --muted:#9aa49f; --accent:#7fc8a0; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 12px; }
+  p, li { margin:0 0 10px; }
+  ul { padding-left:22px; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>CEOroom</h1>
+<p>CEOroom is a private dashboard of one person — its owner, Vladimir Kovalev. It brings together his work tasks, his calendar
+and the statistics of his own YouTube channels, and answers his questions about them by voice or text.</p>
+
+<p>YouTube integration (read-only):</p>
+<ul>
+  <li>reads channel and video statistics of the owner's own channels with the <code>youtube.readonly</code> and
+    <code>yt-analytics.readonly</code> permissions;</li>
+  <li>never uploads, edits, deletes or publishes anything on YouTube;</li>
+  <li>the data is stored in the owner's personal database and is not shared with anyone.</li>
+</ul>
+
+<p>CEOroom is not offered to the public; signing in is limited to the owner.</p>
+
+<p><a href="privacy">Privacy Policy</a> · <a href="mailto:kontakt@florakovalev.com">kontakt@florakovalev.com</a></p>
+<p class="muted">CEOroom — личная панель владельца: задачи, календарь и статистика его YouTube-каналов (только чтение).
+<a href="privacy">Политика конфиденциальности</a>.</p>
+</main>
+</body>
+</html>

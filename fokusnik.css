@@ -1,0 +1,136 @@
+/* «Фокусник» — карточка агента (app/fokusnik-view.js). По правилам экрана PR #29 (docs/design-rules.md):
+   шкала шрифтов 13/15/17/20/28/34/48, вес 400–700, свои цвета (таблица «Цвет»: лайм компании, внимание — янтарь, без цветов Apple),
+   ровный фон, плитки 1×1 по сетке 8 × 154 (ноутбук) / 2 × 173 (телефон), строки журнала 56 px, кнопки ≥ 44, без эмодзи.
+   Токены --fk-* — на :root (фон .body тоже из них); внутри .vfk на них переназначены --v-* общих кнопок v3 (.btn3, .vpill, .rchip). */
+:root,:root[data-theme="dark"]{
+  --fk-bg:#0E1012; --fk-card:#181B1E; --fk-card2:#22262A; --fk-line:rgba(255,255,255,.10); --fk-line2:rgba(255,255,255,.28);
+  --fk-text:#EDEFF1; --fk-text2:#B4BBC2; --fk-accent:#C6D63F; --fk-fill:#C6D63F; --fk-onfill:#0E1012;
+  --fk-attn:#F0A93B; --fk-onattn:#0E1012; --fk-ok:#45C27A;
+}
+:root[data-theme="warm"]{
+  --fk-bg:#D6CFC4; --fk-card:#E9E3D9; --fk-card2:#DDD6CB; --fk-line:rgba(52,42,32,.16); --fk-line2:rgba(52,42,32,.40);
+  --fk-text:#231E19; --fk-text2:#51473D; --fk-accent:#4D5800; --fk-fill:#4D5800; --fk-onfill:#FFFFFF;
+  --fk-attn:#7A4100; --fk-onattn:#FFFFFF; --fk-ok:#175A2F;
+}
+:root[data-theme="light"]{
+  --fk-bg:#F2F4F5; --fk-card:#FFFFFF; --fk-card2:#EBEEF0; --fk-line:rgba(17,20,23,.12); --fk-line2:rgba(17,20,23,.36);
+  --fk-text:#111417; --fk-text2:#4A545C; --fk-accent:#566300; --fk-fill:#566300; --fk-onfill:#FFFFFF;
+  --fk-attn:#995000; --fk-onattn:#FFFFFF; --fk-ok:#18794E;
+}
+.shell.v3s.vfs .body{background:var(--fk-bg)}
+.vfk{--v-bg:var(--fk-bg);--v-card:var(--fk-card);--v-card2:var(--fk-card2);--v-text:var(--fk-text);--v-text2:var(--fk-text2);--v-line:var(--fk-line);
+  --v-accent:var(--fk-accent);--v-onaccent:var(--fk-onfill);--v-off:var(--fk-card2);--v-mod:var(--fk-card);--v-shadow:none;
+  min-height:100%;background:var(--fk-bg);color:var(--fk-text)}
+:root[data-theme="light"] .vfk,:root[data-theme="warm"] .vfk{--v-shadow:0 1px 2px rgba(17,20,23,.06)}
+.vfk .fk-w{width:min(1344px,calc(100% - 96px));margin:0 auto;padding:32px 0 48px}
+.vfk .fk-top{display:flex;margin-bottom:24px}
+.vfk .fk-head{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.vfk .fk-av{width:48px;height:48px;border-radius:50%;background:var(--fk-card2);color:var(--fk-accent);display:grid;place-items:center;flex:none}
+.vfk .fk-av svg.i{width:24px;height:24px}
+.vfk .fk-ht{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vfk h1{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.01em}
+.vfk .fk-own{font-size:15px;line-height:20px;font-weight:500;color:var(--fk-text2)}
+
+/* сегменты: одно слово каждый; счётчик вопросов — на углу кнопки */
+.vfk .fk-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--fk-card);width:max-content;max-width:100%;margin-bottom:24px}
+.vfk .fk-seg button{position:relative;min-height:44px;padding:0 20px;border-radius:10px;font-size:15px;line-height:20px;font-weight:600;color:var(--fk-text);display:flex;align-items:center;justify-content:center}
+.vfk .fk-seg button.on{background:var(--fk-fill);color:var(--fk-onfill)}
+.vfk .fk-badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--fk-attn);color:var(--fk-onattn);
+  font-size:13px;line-height:20px;font-weight:700;text-align:center;box-shadow:0 0 0 2px var(--fk-card)}
+
+/* общие куски */
+.vfk .fk-mh{display:flex;align-items:center;gap:12px;font-size:20px;line-height:25px;font-weight:600;min-width:0}
+.vfk .fk-mh svg.i{width:20px;height:20px;color:var(--fk-accent);flex:none}
+.vfk .fk-cnt{margin-left:auto;font-size:17px;line-height:22px;font-weight:400;color:var(--fk-text2);font-variant-numeric:tabular-nums}
+.vfk .fk-tx{font-size:17px;line-height:22px;font-weight:400;overflow-wrap:anywhere}
+.vfk .fk-tx b{font-weight:600}
+.vfk .fk-gap{margin-top:12px}
+.vfk .fk-acts{display:flex;gap:12px;flex-wrap:wrap}
+.vfk .fk-c{background:var(--fk-card);border-radius:20px;padding:20px;box-shadow:var(--v-shadow);display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* ═════ Сейчас: карточка «что сейчас» 4×2, четыре плитки 1×1, совет 4×1 ═════ */
+.vfk .fk-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:154px;gap:16px}
+.vfk .fk-now{grid-column:span 4;grid-row:span 2;background:var(--fk-card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:var(--v-shadow)}
+.vfk .fk-chips{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:36px}
+.vfk .fk-pj{font-size:15px;line-height:20px;font-weight:500;color:var(--fk-text2)}
+.vfk .fk-big{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.vfk .fk-now .fk-tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.vfk .fk-now .fk-acts{margin-top:auto}
+.vfk .fk-tile{position:relative;background:var(--fk-card);border-radius:24px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;box-shadow:var(--v-shadow)}
+.vfk .fk-ti{position:absolute;top:16px;right:16px;color:var(--fk-text2);display:flex}
+.vfk .fk-ti svg.i{width:24px;height:24px}
+.vfk .fk-num{font-size:34px;line-height:41px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vfk .fk-cap{font-size:15px;line-height:20px;font-weight:600;white-space:nowrap}
+.vfk .fk-note{font-size:15px;line-height:20px;font-weight:500;color:var(--fk-text2);white-space:nowrap}
+.vfk .fk-tile.over .fk-num,.vfk .fk-tile.over .fk-ti{color:var(--fk-attn)}
+.vfk .fk-adv{grid-column:5 / span 4;background:var(--fk-card);border-radius:20px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto 1fr;column-gap:16px;row-gap:8px;align-content:start;min-width:0;box-shadow:var(--v-shadow)}
+.vfk .fk-adv .fk-mh{grid-column:1}
+.vfk .fk-adv .fk-tx{grid-column:1}
+.vfk .fk-adv .fk-acts{grid-column:2;grid-row:1 / span 2;align-self:center}
+.vfk .fk-adv.on .fk-mh svg.i{color:var(--fk-attn)}
+
+/* ═════ Логика: карточки паспорта в две колонки ═════ */
+.vfk .fk-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vfk .fk-list{display:flex;flex-direction:column;gap:12px}
+.vfk .fk-li{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.vfk .fk-li>svg.i{width:20px;height:20px;color:var(--fk-text2);flex:none;margin-top:1px}
+.vfk .fk-n{font-size:17px;line-height:22px;font-weight:700;color:var(--fk-accent);min-width:20px;flex:none;font-variant-numeric:tabular-nums}
+.vfk .fk-wt{margin-left:auto;flex:none;font-size:15px;line-height:22px;font-weight:500;color:var(--fk-text2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vfk .fk-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:4px}
+.vfk .fk-meta span{font-size:15px;line-height:20px;font-weight:500;color:var(--fk-text2)}
+.vfk .fk-st{display:flex;align-items:center;gap:8px;min-height:56px;border-top:1px solid var(--fk-line)}
+.vfk .fk-st:first-of-type{border-top:0}
+.vfk .fk-stn{flex:1;min-width:0}
+.vfk .fk-sb{width:44px;height:44px;border-radius:50%;background:var(--fk-card2);color:var(--fk-text);display:grid;place-items:center;flex:none}
+.vfk .fk-sb svg.i{width:20px;height:20px}
+.vfk .fk-stv{min-width:52px;text-align:center;font-size:17px;line-height:22px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ═════ Журнал: строки 56 px в одной карточке ═════ */
+.vfk .fk-c-stat{margin-bottom:16px}
+.vfk .fk-rows{background:var(--fk-card);border-radius:20px;overflow:hidden;box-shadow:var(--v-shadow)}
+.vfk .fk-row{height:56px;display:flex;align-items:center;gap:8px;padding:0 12px 0 6px}
+.vfk .fk-row+.fk-row{border-top:1px solid var(--fk-line)}
+.vfk .fk-ri{width:22px;display:flex;justify-content:center;color:var(--fk-accent);flex:none;margin-left:6px}
+.vfk .fk-row.open .fk-ri{color:var(--fk-text2)}
+.vfk .fk-ri svg.i{width:20px;height:20px}
+.vfk .fk-rt{flex:1;min-width:0;font-size:17px;line-height:22px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vfk .fk-rl{flex:none;font-size:15px;line-height:20px;font-weight:500;color:var(--fk-text2);white-space:nowrap}
+.vfk .fk-row.open .fk-rl:first-of-type{color:var(--fk-text2)}
+.vfk .fk-empty{padding:4px}
+
+/* ═════ Разговор ═════ */
+.vfk .fk-body>.fk-c+.fk-c{margin-top:16px}
+.vfk .fk-ask{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--fk-line)}
+.vfk .fk-in{display:flex;align-items:flex-end;gap:12px}
+.vfk .fk-in textarea{flex:1;min-width:0;min-height:56px;padding:16px;border:1px solid var(--fk-line2);border-radius:12px;background:var(--fk-card2);color:var(--fk-text);
+  font:inherit;font-size:17px;line-height:22px;resize:vertical;outline:none}
+.vfk .fk-in textarea::placeholder{color:var(--fk-text2);opacity:1}
+.vfk .fk-in textarea:focus-visible{outline:3px solid var(--fk-accent);outline-offset:2px}
+.vfk .fk-msg{display:flex;flex-direction:column;gap:4px;padding-top:12px;border-top:1px solid var(--fk-line)}
+.vfk .fk-mw{display:flex;gap:12px;font-size:15px;line-height:20px;font-weight:500;color:var(--fk-text2)}
+.vfk .fk-ans{color:var(--fk-accent)}
+
+@media (prefers-reduced-motion:reduce){.vfk *{transition:none!important;animation:none!important}}
+
+/* ═════ телефон: одна колонка, сетка 2 × 173 ═════ */
+@media (max-width:760px){
+  .vfk .fk-w{width:auto;padding:16px 16px 40px}
+  .vfk .fk-top,.vfk .fk-head,.vfk .fk-seg{margin-bottom:16px}
+  .vfk .fk-seg{width:100%}
+  .vfk .fk-seg button{flex:1 1 0;padding:0 8px}
+  .vfk .fk-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:173px;gap:12px}
+  .vfk .fk-now{grid-column:span 2;grid-row:span 2;padding:16px}
+  .vfk .fk-adv{grid-column:span 2;grid-row:span 1;padding:16px;grid-template-columns:minmax(0,1fr)}
+  .vfk .fk-adv.on{grid-row:span 2;grid-template-rows:auto auto 1fr}
+  .vfk .fk-adv .fk-acts{grid-column:1;grid-row:auto;align-self:end}
+  .vfk .fk-cols{grid-template-columns:minmax(0,1fr);gap:12px}
+  .vfk .fk-c{padding:16px}
+  .vfk .fk-body>.fk-c+.fk-c{margin-top:12px}
+  .vfk .fk-in{flex-direction:column;align-items:stretch}
+  .vfk .fk-now .fk-acts .btn3{flex:1 1 0}
+}
+/* заголовок «Сейчас» — сразу окно задачи 9a (01.11), выглядит как текст */
+.fk-open{all:unset;cursor:pointer;display:inline}
+.fk-open:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
+.fk-open:hover{text-decoration:underline;text-underline-offset:3px}

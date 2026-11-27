@@ -1,0 +1,77 @@
+/* «Записи» (app/records.js) — по docs/design-rules.md: шрифт 15/17/20/28, вес 400–700, строка 56 px, кнопки ≥ 44 (капсула),
+   отступы 16 / 24 / 48, радиусы 20 / 12, красный — только поломка. Токены --rc-* — на :root (красная строка видна и над Накопителем). */
+:root,:root[data-theme="dark"]{
+  --rc-bg:#0E1012; --rc-card:#181B1E; --rc-card2:#22262A; --rc-line:rgba(255,255,255,.10); --rc-text:#EDEFF1; --rc-text2:#B4BBC2;
+  --rc-accent:#C6D63F; --rc-fill:#C6D63F; --rc-onfill:#0E1012; --rc-ok:#45C27A; --rc-bad:#FF6B5B; --rc-shadow:none;
+}
+:root[data-theme="warm"]{
+  --rc-bg:#D6CFC4; --rc-card:#E9E3D9; --rc-card2:#DDD6CB; --rc-line:rgba(52,42,32,.16); --rc-text:#231E19; --rc-text2:#51473D;
+  --rc-accent:#4D5800; --rc-fill:#4D5800; --rc-onfill:#FFFFFF; --rc-ok:#175A2F; --rc-bad:#A3291F; --rc-shadow:0 1px 2px rgba(60,40,20,.06);
+}
+:root[data-theme="light"]{
+  --rc-bg:#F2F4F5; --rc-card:#FFFFFF; --rc-card2:#EBEEF0; --rc-line:rgba(17,20,23,.12); --rc-text:#111417; --rc-text2:#4A545C;
+  --rc-accent:#566300; --rc-fill:#566300; --rc-onfill:#FFFFFF; --rc-ok:#18794E; --rc-bad:#C2302A; --rc-shadow:0 1px 2px rgba(17,20,23,.06);
+}
+.shell.v3s.rcs .body,.shell.v3s.rcs .main{background:var(--rc-bg)}
+.vrc{font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--rc-text);background:var(--rc-bg);
+  font-size:17px;line-height:22px;-webkit-font-smoothing:antialiased;min-height:100%}
+.vrc *{box-sizing:border-box}
+.vrc h1,.vrc h2,.vrc p{margin:0}
+.vrc :where(button){font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left;padding:0}
+.vrc button:disabled{opacity:.5;cursor:default}
+.vrc :focus-visible,.rc-bad :focus-visible{outline:3px solid var(--rc-accent);outline-offset:2px}
+.vrc svg.i,.rc-bad svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.rc-w{width:min(880px,calc(100% - 96px));margin:0 auto;padding:32px 0 48px;display:flex;flex-direction:column;gap:16px}
+.rc-top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.rc-top h1{font-size:28px;line-height:34px;font-weight:700}
+.rc-sub{font-size:15px;line-height:20px;font-weight:600;color:var(--rc-text2)}
+.rc-note{font-size:17px;line-height:22px;color:var(--rc-text)}
+
+/* красная строка — только поломка */
+.rc-bad,.rc-off{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--rc-card);box-shadow:var(--rc-shadow);
+  font-size:17px;line-height:22px;color:var(--rc-text)}
+.rc-bad{box-shadow:inset 4px 0 0 var(--rc-bad),var(--rc-shadow)}
+.rc-bad > svg.i{color:var(--rc-bad)}
+.rc-off > svg.i{color:var(--rc-text2)}
+.rc-bad > span,.rc-off > span{flex:1;min-width:0}
+.nk .rc-bad{margin:0 0 12px}
+
+/* список: строки 56 px в одной карточке */
+.rc-list{background:var(--rc-card);border-radius:20px;box-shadow:var(--rc-shadow);overflow:hidden}
+.rc-row{display:flex;align-items:center;gap:8px;width:100%;height:56px;padding:0 12px 0 6px;position:relative}
+.rc-row + .rc-row::before{content:"";position:absolute;top:0;left:50px;right:0;height:1px;background:var(--rc-line)}
+.rc-row:hover{background:var(--rc-card2)}
+.rc-ic{width:44px;height:44px;display:grid;place-items:center;color:var(--rc-text2);flex:none}
+.rc-row.st-done .rc-ic{color:var(--rc-accent)}
+.rc-row.st-failed .rc-ic{color:var(--rc-bad)}
+.rc-t{flex:1;min-width:0;font-size:17px;line-height:22px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-l{flex:none;font-size:15px;line-height:20px;font-weight:500;color:var(--rc-text2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* итог записи */
+.rc-back{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 8px;border-radius:22px;background:var(--rc-card2);font-size:17px;
+  line-height:22px;font-weight:600;align-self:flex-start}
+.rc-h{font-size:28px;line-height:34px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;line-height:20px;font-weight:500;color:var(--rc-text2);margin-top:-8px}
+.rc-card{background:var(--rc-card);border-radius:20px;box-shadow:var(--rc-shadow);padding:20px;display:flex;flex-direction:column;gap:12px}
+.rc-card h2,.rc-card summary{font-size:20px;line-height:25px;font-weight:600}
+.rc-card summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center}
+.rc-card summary::-webkit-details-marker{display:none}
+.rc-tr:not([open]){gap:0}
+.rc-body{font-size:17px;line-height:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rc-tr .rc-body{max-height:480px;overflow-y:auto}
+.rc-p{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--rc-line);padding-top:8px}
+.rc-card h2 + .rc-p{border-top:0;padding-top:0}
+.rc-pt{flex:1;min-width:0}
+.rc-btn{display:inline-flex !important;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;border-radius:22px;background:var(--rc-fill);color:var(--rc-onfill);
+  font-size:17px;line-height:22px;font-weight:600;white-space:nowrap;flex:none}
+.rc-btn.ghost{background:var(--rc-card2);color:var(--rc-text);padding:0 20px}
+.rc-done{display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:500;color:var(--rc-ok);white-space:nowrap;flex:none}
+
+@media (max-width:899px){
+  .rc-w{width:auto;padding:16px 16px 96px}
+  .rc-p{flex-wrap:wrap;padding-bottom:8px}
+  .rc-pt{flex-basis:100%}
+  .rc-bad,.rc-off{flex-wrap:wrap}
+  .rc-bad .rc-btn{margin-left:32px}
+}
+@media (prefers-reduced-motion:reduce){.vrc *{transition:none !important}}

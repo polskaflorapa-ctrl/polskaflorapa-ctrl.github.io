@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CEOroom — Privacy Policy</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<style>
+  :root { --bg:#ffffff; --fg:#1b1f1d; --muted:#5b6560; --line:#dfe4e1; --accent:#065231; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0d0e; --fg:#e8ece9; --muted:#9aa49f; --line:#24292a; --accent:#7fc8a0; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:28px; line-height:1.25; margin:0 0 4px; }
+  h2 { font-size:19px; margin:28px 0 8px; }
+  p, li { margin:0 0 10px; }
+  ul { padding-left:22px; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); font-size:14px; }
+  hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+  nav { margin-bottom:24px; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="about">CEOroom</a> · Privacy Policy</nav>
+
+<h1>CEOroom — Privacy Policy</h1>
+<p class="muted">Last updated: 31 October 2026</p>
+
+<p>CEOroom is a private dashboard used by one person — its owner, Vladimir Kovalev — to see his own work tasks, calendar
+and the statistics of his own YouTube channels. It is not offered to the public and has no other users.</p>
+
+<h2>What Google data CEOroom accesses</h2>
+<p>When the owner connects one of his YouTube channels, CEOroom asks Google for two read-only permissions:</p>
+<ul>
+  <li><code>youtube.readonly</code> — channel details (name, subscriber, view and video counts) and the list of the channel's videos
+    (title, publish date, views, likes, comments);</li>
+  <li><code>yt-analytics.readonly</code> — daily channel and video statistics (views, watch time, average view duration, retention).</li>
+</ul>
+<p>CEOroom never uploads, edits, deletes or publishes anything on YouTube, and never reads private messages, comments of other
+people, payment data or any other Google service.</p>
+
+<h2>How the data is used</h2>
+<p>The statistics are shown only to the owner inside CEOroom and are used to answer his own questions about his channels
+(for example, “how many views did yesterday's video get”). The data is not used for advertising, profiling, selling, or training
+of general-purpose AI models.</p>
+
+<h2>Where the data is stored</h2>
+<p>The statistics and the access token are stored in the owner's personal, access-controlled database (Supabase) and in
+the owner's own computer keychain. Access to the database requires the owner's login with two-factor authentication.</p>
+
+<h2>Sharing</h2>
+<p>Google user data is not sold, rented or shared with anyone. To answer the owner's questions, short text excerpts of the statistics
+may be processed by an AI service acting on the owner's behalf; such processing is not used to train that service's models.</p>
+
+<h2>Retention and deletion</h2>
+<p>Data is kept only while the owner uses this feature. When a channel is disconnected or access is revoked, its stored statistics
+and token are deleted. Deletion can be requested at any time by email (below).</p>
+
+<h2>How to revoke access</h2>
+<p>Access can be withdrawn at any moment in your Google Account:
+<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> → CEOroom → “Delete all connections”.
+After that CEOroom can no longer read any YouTube data.</p>
+
+<h2>Google API Services User Data Policy</h2>
+<p>CEOroom's use and transfer of information received from Google APIs adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+including the Limited Use requirements.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:kontakt@florakovalev.com">kontakt@florakovalev.com</a></p>
+
+<hr>
+
+<h1 lang="ru">CEOroom — политика конфиденциальности</h1>
+<div lang="ru">
+<p>CEOroom — личная панель одного человека, владельца (Владимир Ковалев): его задачи, календарь и статистика его собственных
+YouTube-каналов. Других пользователей нет.</p>
+<ul>
+  <li><b>Что читаем:</b> только статистику своих каналов — доступы <code>youtube.readonly</code> и <code>yt-analytics.readonly</code>.
+    Ничего не публикуем, не меняем и не удаляем на YouTube.</li>
+  <li><b>Где хранится:</b> в личной базе владельца (Supabase, вход с двухфакторной защитой) и в связке ключей его компьютера.</li>
+  <li><b>Кому передаётся:</b> никому — данные не продаются и не передаются третьим лицам.</li>
+  <li><b>Удаление:</b> при отключении канала или отзыве доступа его данные и токен удаляются; можно попросить удалить по почте.</li>
+  <li><b>Как отозвать доступ:</b> <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> → CEOroom →
+    «Удалить все подключения».</li>
+  <li><b>Контакт:</b> <a href="mailto:kontakt@florakovalev.com">kontakt@florakovalev.com</a></li>
+</ul>
+</div>
+</main>
+</body>
+</html>
